@@ -39,9 +39,13 @@ function fixture(t, batches = []) {
     if (state.failAck) throw new Error('lost acknowledgement');
   };
   worker.completeReceiptDelivery = worker.completePrintJob;
-  worker.ensureSupabaseClient = () => ({ rpc: async (name) => {
-    calls.push(name); now += 100;
-    return { data: name === 'print_claim_jobs' ? batches.shift() || [] : state.receiptBatches[name]?.shift() || [], error: state.receiptErrors[name] || null };
+  worker.ensureSupabaseClient = () => ({ rpc: (name) => {
+    calls.push(name);
+    if (name === 'printing_claim_device_check') {
+      return { abortSignal: () => state.deviceCheckResult ?? Promise.resolve({ data: null, error: null }) };
+    }
+    now += 100;
+    return Promise.resolve({ data: name === 'print_claim_jobs' ? batches.shift() || [] : state.receiptBatches[name]?.shift() || [], error: state.receiptErrors[name] || null });
   } });
   return { worker, state, calls, timers, directory, advance: (ms) => { now += ms; } };
 }
@@ -60,12 +64,24 @@ test('idle ticks avoid route reads, throttle heartbeat and rotate receipt queues
   assert.equal(state.routes, 0);
   assert.equal(state.heartbeats, 1);
   assert.deepEqual(calls.filter(name => name !== 'print_claim_jobs'), [
-    'physical_receipt_claim_jobs', 'non_fiscal_receipt_claim_jobs', 'fiscal_receipt_print_claim_jobs',
+    'printing_claim_device_check', 'physical_receipt_claim_jobs', 'non_fiscal_receipt_claim_jobs', 'fiscal_receipt_print_claim_jobs',
   ]);
   assert.equal(timers[0].delay, 600); // Network time counts toward the interval.
   assert.equal(timers[1].delay, 700);
   advance(15000); await worker.runTick();
   assert.equal(state.heartbeats, 2);
+});
+
+test('a slow device check does not delay printing or claim twice', async (t) => {
+  const { worker, state, calls, advance } = fixture(t, [[{ id: 'one', department: 'cucina' }]]);
+  let finish;
+  state.deviceCheckResult = new Promise((resolve) => { finish = resolve; });
+  await worker.runTick();
+  advance(12000);
+  await worker.runTick();
+  assert.equal(state.sends, 1);
+  assert.equal(calls.filter((name) => name === 'printing_claim_device_check').length, 1);
+  finish({ data: null, error: null });
 });
 
 test('confirmed jobs drain immediately, one physical send per claim', async (t) => {

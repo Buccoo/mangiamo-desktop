@@ -11,6 +11,8 @@ import type * as PrintDelivery from "./printDelivery";
 const { LocalPrintJournal, PrintNotSentError, deliverPrintJob } = require("./printDelivery.cjs") as typeof PrintDelivery;
 import type * as Diagnostics from "./printDiagnostics";
 const { PrintDiagnostics, classifyDiagnosticError } = require("./printDiagnostics.cjs") as typeof Diagnostics;
+import type * as DeviceCheck from "./remoteDeviceCheck";
+const { pollRemoteDeviceCheck } = require("./remoteDeviceCheck.cjs") as typeof DeviceCheck;
 
 import type * as KitchenTicket from "./kitchenTicket";
 const { renderKitchenTicketCore, renderKitchenTicketSheets, kitchenNameTranslation, buildKitchenEscPos, resolveKitchenPrinterLayout } = require("./kitchenTicket.cjs") as typeof KitchenTicket;
@@ -866,6 +868,8 @@ export class DesktopPrintWorker {
    * stop (session sync, restart race, failed start) is healed by the watchdog. */
   private serviceStoppedByUser = false;
   private lastAgentHeartbeatAt = 0;
+  private nextDeviceCheckAt = 0;
+  private deviceCheckInFlight = false;
   private nextReceiptQueue = 0;
   private readonly runtimeConfig: RuntimeConfig;
   private readonly appVersion: string;
@@ -1801,6 +1805,16 @@ export class DesktopPrintWorker {
         this.lastAgentHeartbeatAt = Date.now();
       }
       const client = this.ensureSupabaseClient();
+      if (restaurantId && !this.deviceCheckInFlight && Date.now() >= this.nextDeviceCheckAt) {
+        const identity = this.identityGeneration;
+        this.nextDeviceCheckAt = Date.now() + 10000;
+        this.deviceCheckInFlight = true;
+        void pollRemoteDeviceCheck(client, restaurantId, consumerId, () => collectLanTargets().map((row) => row.host), () =>
+          this.service.running && !this.updatePaused && generation === this.serviceStartGeneration
+          && identity === this.identityGeneration
+          && restaurantId === this.authState.restaurant?.id && consumerId === this.config.consumerId,
+        ).catch(() => {}).finally(() => { this.deviceCheckInFlight = false; });
+      }
       // Reconcile only cloud acknowledgements. Persisted sends are never sent again.
       for (const pending of await this.deliveryJournal.list()) {
         if (pending.restaurantId !== this.authState.restaurant.id) continue;
