@@ -113,3 +113,31 @@ test('an updater error cancels stale scheduled installs before a retry', () => {
   f.calls.scheduled[1]();
   assert.deepEqual(f.calls.installs, [[true, true]]);
 });
+
+const { createUpdateDiagnostics, classifyUpdaterError } = require('../electron-dist/desktopUpdate.cjs');
+
+test('update diagnostics record each step once per version and never copy raw messages', () => {
+  const rows = []; let clock = 0;
+  const diag = createUpdateDiagnostics((type, version, code) => rows.push([type, version, code]), () => clock);
+  diag.available('1.5.84'); diag.available('1.5.84'); diag.downloaded('1.5.84'); diag.downloaded('1.5.84');
+  diag.install('1.5.84'); diag.install('1.5.84');
+  diag.error('1.5.84', 'net::ERR_INTERNET_DISCONNECTED https://manager.mangiamo.app/downloads/latest.yml');
+  diag.error('1.5.84', 'net::ERR_NAME_NOT_RESOLVED');
+  clock = 31 * 60 * 1000;
+  diag.error('1.5.84', 'net::ERR_TIMED_OUT');
+  diag.error('1.5.84', "EPERM: operation not permitted, rename C:/Users/demo/installer.exe");
+  assert.deepEqual(rows, [
+    ['update_available', '1.5.84', undefined], ['update_downloaded', '1.5.84', undefined],
+    ['update_install', '1.5.84', undefined], ['update_install', '1.5.84', undefined],
+    ['update_error', '1.5.84', 'NETWORK_ERROR'], ['update_error', '1.5.84', 'NETWORK_ERROR'],
+    ['update_error', '1.5.84', 'PERMISSION_DENIED'],
+  ]);
+});
+
+test('update diagnostics never break the updater when recording throws', () => {
+  const diag = createUpdateDiagnostics(() => { throw new Error('boom'); });
+  assert.doesNotThrow(() => { diag.available('1.5.84'); diag.install(null); diag.error(null, 'x'); });
+  assert.equal(classifyUpdaterError('sha512 checksum mismatch'), 'CHECKSUM_MISMATCH');
+  assert.equal(classifyUpdaterError('Cannot find latest.yml (status 404)'), 'FEED_NOT_FOUND');
+  assert.equal(classifyUpdaterError('something odd'), 'UPDATER_ERROR');
+});

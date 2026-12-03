@@ -9,9 +9,10 @@ import os from "node:os";
 import type { DesktopPrintWorker as DesktopPrintWorkerType } from "./printWorker";
 import type { detectPrinterPaper as DetectPrinterPaper } from "./printerPaper";
 const { detectPrinterPaper } = require("./printerPaper.cjs") as { detectPrinterPaper: typeof DetectPrinterPaper };
-import type { createDesktopUpdateActions as CreateDesktopUpdateActions } from "./desktopUpdate";
-const { createDesktopUpdateActions } = require("./desktopUpdate.cjs") as {
+import type { createDesktopUpdateActions as CreateDesktopUpdateActions, createUpdateDiagnostics as CreateUpdateDiagnostics } from "./desktopUpdate";
+const { createDesktopUpdateActions, createUpdateDiagnostics } = require("./desktopUpdate.cjs") as {
   createDesktopUpdateActions: typeof CreateDesktopUpdateActions;
+  createUpdateDiagnostics: typeof CreateUpdateDiagnostics;
 };
 const { DesktopPrintWorker, scanWifiNetworks } = require("./printWorker.cjs") as {
   DesktopPrintWorker: typeof DesktopPrintWorkerType;
@@ -93,6 +94,7 @@ let desktopUpdateFeedIndex = 0;
 let desktopUpdateIntervalHandle: NodeJS.Timeout | null = null;
 let fallbackInstallerDownloadInProgress = false;
 let fallbackInstallerDownloadedPath: string | null = null;
+const updateDiagnostics = createUpdateDiagnostics((type, version, errorCode) => printWorker?.recordUpdateEvent(type, version, errorCode));
 const desktopUpdateActions = createDesktopUpdateActions({
   enabled: () => desktopAutoUpdateEnabled,
   downloaded: () => desktopUpdateDownloaded,
@@ -105,12 +107,14 @@ const desktopUpdateActions = createDesktopUpdateActions({
   },
   install: (silent, forceRunAfter) => {
     recordExpectedDesktopVersion(app.getPath('userData'),app.getVersion(),String(desktopUpdateInfo?.version??''));
+    updateDiagnostics.install(desktopUpdateInfo?.version);
     autoUpdater.quitAndInstall(silent, forceRunAfter);
   },
   schedule: (callback) => { setTimeout(callback, 200); },
   onError: (error) => {
     const message = error instanceof Error ? error.message : String(error);
     log("ERROR", "desktop update installation failed", message);
+    updateDiagnostics.error(desktopUpdateInfo?.version, message);
     printWorker?.resumeAfterUpdate();
     emitDesktopUpdateEvent({ type: "error", data: { message } });
   },
@@ -608,6 +612,7 @@ async function installFallbackInstallerAsset() {
   }
 
   try {
+    updateDiagnostics.install(desktopUpdateInfo?.version);
     emitDesktopUpdateEvent({
       type: "installer-install-started",
       data: { filePath: installerPath },
@@ -1029,6 +1034,7 @@ function setupAutoUpdaterScaffold() {
       releaseName: info.releaseName || null,
       releaseDate: info.releaseDate || null,
     };
+    updateDiagnostics.available(info.version);
     emitDesktopUpdateEvent({
       type: "update-available",
       data: {
@@ -1077,6 +1083,7 @@ function setupAutoUpdaterScaffold() {
       releaseName: info.releaseName || null,
       releaseDate: info.releaseDate || null,
     };
+    updateDiagnostics.downloaded(info.version);
     emitDesktopUpdateEvent({
       type: "update-downloaded",
       data: {
@@ -1092,6 +1099,7 @@ function setupAutoUpdaterScaffold() {
     desktopUpdateCheckInProgress = false;
     const message = error instanceof Error ? error.message : String(error);
     log("WARN", "desktop updater error", message);
+    updateDiagnostics.error(desktopUpdateInfo?.version, message);
     emitDesktopUpdateEvent({
       type: "error",
       data: { message },

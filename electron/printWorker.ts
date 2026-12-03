@@ -995,6 +995,14 @@ export class DesktopPrintWorker {
 
   recordPowerEvent(type: "suspend" | "resume") { this.recordDiagnostic(type, { phase: "power" }); this.diagnostics?.recordHealth(); }
 
+  /** Updater lifecycle, so a repeated "update ready" prompt can be traced remotely. */
+  recordUpdateEvent(type: "update_available" | "update_downloaded" | "update_install" | "update_error", targetVersion?: string | null, errorCode?: string) {
+    const details: Diagnostics.DiagnosticDetails = { phase: "update" };
+    if (targetVersion) details.target_version = String(targetVersion);
+    if (errorCode) details.error_code = errorCode;
+    this.recordDiagnostic(type, details, type === "update_error" ? "warn" : "info");
+  }
+
   recordAppError(code: "UNCAUGHT_EXCEPTION" | "UNHANDLED_REJECTION" | "RENDER_PROCESS_GONE" | "CHILD_PROCESS_GONE") {
     this.recordDiagnostic("app_error", { phase: "app", error_code: code }, "error");
   }

@@ -421,3 +421,9 @@ test('deferred stopped diagnostics authentication cannot overwrite an active pri
   worker.service.running = false;
   await worker.diagnostics.shutdown();
 });
+
+test('update lifecycle events carry only a validated target version', () => {
+  assert.deepEqual(sanitizeDiagnosticDetails({ phase: 'update', target_version: '1.5.84' }), { phase: 'update', target_version: '1.5.84' });
+  assert.deepEqual(sanitizeDiagnosticDetails({ phase: 'update', target_version: 'C:/Users/demo/setup.exe' }), { phase: 'update' });
+  assert.deepEqual(sanitizeDiagnosticDetails({ target_version: '1.5' }), {});
+});

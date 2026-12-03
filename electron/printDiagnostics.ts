@@ -3,14 +3,14 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 
-export type DiagnosticEventType = "app_start" | "app_stop" | "app_error" | "unclean_exit" | "service_start" | "service_stop" | "suspend" | "resume" | "update_pause" | "update_resume" | "poll_error" | "job_claim" | "job_sent" | "job_error" | "health" | "diagnostics_dropped";
+export type DiagnosticEventType = "app_start" | "app_stop" | "app_error" | "unclean_exit" | "service_start" | "service_stop" | "suspend" | "resume" | "update_pause" | "update_resume" | "poll_error" | "job_claim" | "job_sent" | "job_error" | "health" | "diagnostics_dropped" | "update_available" | "update_downloaded" | "update_install" | "update_error";
 export type DiagnosticScope = { restaurantId: string; userId: string; agentId: string };
 export type DiagnosticDetails = {
   job_id?: string; queue?: "kitchen" | "physical" | "non_fiscal" | "fiscal";
   host?: string; port?: number; duration_ms?: number; error_code?: string;
   phase?: "app" | "service" | "poll" | "claim" | "transport" | "ack" | "update" | "power" | "diagnostics";
   service_state?: "running" | "stopped" | "processing" | "paused";
-  last_poll_at?: string; last_success_at?: string; dropped_count?: number;
+  last_poll_at?: string; last_success_at?: string; dropped_count?: number; target_version?: string;
 };
 export type DiagnosticEvent = { id: string; session_id: string; seq: number; occurred_at: string; event_type: DiagnosticEventType; level: "info" | "warn" | "error"; app_version: string; details: DiagnosticDetails };
 export type DiagnosticUploader = (scope: DiagnosticScope, events: DiagnosticEvent[], signal: AbortSignal) => Promise<{ accepted_ids?: unknown }>;
@@ -25,7 +25,7 @@ type Options = {
 
 const RETENTION_MS = 14 * 24 * 60 * 60 * 1000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const TYPES = new Set<DiagnosticEventType>(["app_start", "app_stop", "app_error", "unclean_exit", "service_start", "service_stop", "suspend", "resume", "update_pause", "update_resume", "poll_error", "job_claim", "job_sent", "job_error", "health", "diagnostics_dropped"]);
+const TYPES = new Set<DiagnosticEventType>(["app_start", "app_stop", "app_error", "unclean_exit", "service_start", "service_stop", "suspend", "resume", "update_pause", "update_resume", "poll_error", "job_claim", "job_sent", "job_error", "health", "diagnostics_dropped", "update_available", "update_downloaded", "update_install", "update_error"]);
 const SEMVER = /^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?(\+[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$/;
 const sameScope = (a: DiagnosticScope | null, b: DiagnosticScope | null) => !!a && !!b && a.restaurantId === b.restaurantId && a.userId === b.userId && a.agentId === b.agentId;
 const validScope = (scope: unknown): scope is DiagnosticScope => {
@@ -50,6 +50,7 @@ export function sanitizeDiagnosticDetails(input: unknown): DiagnosticDetails {
   if (["app", "service", "poll", "claim", "transport", "ack", "update", "power", "diagnostics"].includes(String(raw.phase))) out.phase = raw.phase as DiagnosticDetails["phase"];
   if (["running", "stopped", "processing", "paused"].includes(String(raw.service_state))) out.service_state = raw.service_state as DiagnosticDetails["service_state"];
   for (const key of ["last_poll_at", "last_success_at"] as const) if (iso(raw[key])) out[key] = raw[key];
+  if (typeof raw.target_version === "string" && raw.target_version.length <= 64 && SEMVER.test(raw.target_version)) out.target_version = raw.target_version;
   // Postgres jsonb text adds whitespace; reserve room under its 512-byte limit.
   if (Buffer.byteLength(JSON.stringify(out)) > 440) delete out.host;
   return out;
