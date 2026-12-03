@@ -1,0 +1,392 @@
+{
+  ".github/workflows/build.yml": {
+    "mtime": 1796294464.7599256,
+    "seen": 1796294736.8910668,
+    "ast_hash": "e122b0c9e1ebab680d6bdb1702981be1",
+    "semantic_hash": ""
+  },
+  ".github/workflows/publish-windows.yml": {
+    "mtime": 1796294464.760078,
+    "seen": 1796294736.8910744,
+    "ast_hash": "8735efdaac7d4b7678b6fb116b2cba69",
+    "semantic_hash": ""
+  },
+  "electron/desktopUpdate.ts": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8910782,
+    "ast_hash": "d306b58995dbaf2f4300645293e69ba5",
+    "semantic_hash": ""
+  },
+  "electron/desktopVersionGuard.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910801,
+    "ast_hash": "3424182f0f1bcbf1b923eda3a3e9f31c",
+    "semantic_hash": ""
+  },
+  "electron/kitchenTicket.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910813,
+    "ast_hash": "68a14fba32faa8346335431371b4cf14",
+    "semantic_hash": ""
+  },
+  "electron/main.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910825,
+    "ast_hash": "454d240fb4a6d2d1d657a5d73d8d0372",
+    "semantic_hash": ""
+  },
+  "electron/opentype.d.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910837,
+    "ast_hash": "b4fe48f2c6728e5267d0e50619c15aea",
+    "semantic_hash": ""
+  },
+  "electron/preload.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910854,
+    "ast_hash": "618550673c65340d316738cffec92d51",
+    "semantic_hash": ""
+  },
+  "electron/printDelivery.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910866,
+    "ast_hash": "e575a5d6c6b1702fe6107dfce0b531d3",
+    "semantic_hash": ""
+  },
+  "electron/printDiagnostics.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910878,
+    "ast_hash": "02f74cc4ad16e33eca737fc0a9c2d735",
+    "semantic_hash": ""
+  },
+  "electron/printWorker.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891089,
+    "ast_hash": "67d7521ec7170e1c56fcd033b9fd57de",
+    "semantic_hash": ""
+  },
+  "electron/printerPaper.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8910902,
+    "ast_hash": "7c60ac0abd07adee3f90a7ad6f3f8fee",
+    "semantic_hash": ""
+  },
+  "electron/receiptTicket.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891091,
+    "ast_hash": "d7c3d4cea9cec51fcc1d048ced3d16f1",
+    "semantic_hash": ""
+  },
+  "electron/remoteDeviceCheck.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891092,
+    "ast_hash": "90e1a0fe8a1828b161f8da7aa1a24585",
+    "semantic_hash": ""
+  },
+  "electron/ticket-raster.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891093,
+    "ast_hash": "53a766124cd404bc6590813d8f884afe",
+    "semantic_hash": ""
+  },
+  "electron/ticketFonts.ts": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891094,
+    "ast_hash": "bcaacd4d30cc624d8a30fa108a246f8d",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.891095,
+    "ast_hash": "ddee15f8baaf0202ea47e196ec3c5781",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/build-electron.mjs": {
+    "mtime": 1796294464.947565,
+    "seen": 1796294736.891096,
+    "ast_hash": "65654d9d069a3e288bf213b260f8db34",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/generate-runtime-config.mjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.891097,
+    "ast_hash": "9a8cf2c9c3803a7acf9587d7aa4e4dca",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/run-electron-dev.mjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.8910978,
+    "ast_hash": "e2d970e33989439b6b3a388b61a738ee",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/smoke-packaged-app.cjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.891099,
+    "ast_hash": "010cf8e25f821afde69adfe6a0f385eb",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/verify-packaged-dependencies.cjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.8911,
+    "ast_hash": "e6b2c04642f82e92a8e97995a84b4ecf",
+    "semantic_hash": ""
+  },
+  "scripts/desktop/verify-release-artifacts.cjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.8911011,
+    "ast_hash": "27019986dc95d6f59d277474c79575c4",
+    "semantic_hash": ""
+  },
+  "tests/category-covers.test.cjs": {
+    "mtime": 1796294464.947616,
+    "seen": 1796294736.8911026,
+    "ast_hash": "0e48e0396f97f43a2520da25c71391d0",
+    "semantic_hash": ""
+  },
+  "tests/custom-printer-profile.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911033,
+    "ast_hash": "b935a9ff051c52b7c25e3bfc2f045b0a",
+    "semantic_hash": ""
+  },
+  "tests/desktop-update-integration.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911042,
+    "ast_hash": "12d1902bacf36b061140502bb34bdd53",
+    "semantic_hash": ""
+  },
+  "tests/desktop-update.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911052,
+    "ast_hash": "056fd3189e7a7d4bf9355736e9301beb",
+    "semantic_hash": ""
+  },
+  "tests/desktop-version-guard.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911064,
+    "ast_hash": "dd5e97d3a9ffc94d367ae9f98a51cb8a",
+    "semantic_hash": ""
+  },
+  "tests/fiscal-copy.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911073,
+    "ast_hash": "445a808094104492b9001490d7e4ec54",
+    "semantic_hash": ""
+  },
+  "tests/kitchen-layout.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891108,
+    "ast_hash": "199d1b1569c5a26236eff4bf70efe37d",
+    "semantic_hash": ""
+  },
+  "tests/packaged-dependencies.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911092,
+    "ast_hash": "c2152e2cfdf33452220be66ac755aa91",
+    "semantic_hash": ""
+  },
+  "tests/physical-rt.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.89111,
+    "ast_hash": "a42ec57ca7b25daa2e73f5a99496f8fe",
+    "semantic_hash": ""
+  },
+  "tests/print-backlog-startup.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891111,
+    "ast_hash": "17a53a974bee2c9263e7ab490d5ff620",
+    "semantic_hash": ""
+  },
+  "tests/print-delivery.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911119,
+    "ast_hash": "582f3ee46c393bb2bbe90a25d69c1998",
+    "semantic_hash": ""
+  },
+  "tests/print-diagnostics.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891113,
+    "ast_hash": "5029345c459ae9343b8104a886dc3c21",
+    "semantic_hash": ""
+  },
+  "tests/print-loop-latency.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891114,
+    "ast_hash": "750565393b253de1f2aa4ff28cec6c57",
+    "semantic_hash": ""
+  },
+  "tests/printer-paper-ipc.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911147,
+    "ast_hash": "329ea7de9ea44124eb80d431ecde945b",
+    "semantic_hash": ""
+  },
+  "tests/printer-paper.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911157,
+    "ast_hash": "6fb11a8f370fdf8ecba3adde8b040f1a",
+    "semantic_hash": ""
+  },
+  "tests/receipt-footer.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911169,
+    "ast_hash": "1dbc29c2fad3b595c4c184e915d2cfab",
+    "semantic_hash": ""
+  },
+  "tests/receipt-partial-labels.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891118,
+    "ast_hash": "2d4163c9dc2859284d08debca937f25e",
+    "semantic_hash": ""
+  },
+  "tests/release-gate.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.891119,
+    "ast_hash": "5e0c519f895cbbed597a4aaf8c746f10",
+    "semantic_hash": ""
+  },
+  "tests/release-platforms.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911204,
+    "ast_hash": "6abd742f6a85bd5df36f46930bbbe9c7",
+    "semantic_hash": ""
+  },
+  "tests/remote-device-check.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911214,
+    "ast_hash": "a454fbf57d58dcd6381b856e502db91d",
+    "semantic_hash": ""
+  },
+  "tests/runtime-config.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911245,
+    "ast_hash": "b2b79d7822aca7e0d5b3b6eeb358a89e",
+    "semantic_hash": ""
+  },
+  "tests/service-print-protocol.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911254,
+    "ast_hash": "177354074a7ea276d508ee7662cf8781",
+    "semantic_hash": ""
+  },
+  "tests/ticket-raster.test.cjs": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911266,
+    "ast_hash": "1dd4cef31c0db445381c65b3a9263684",
+    "semantic_hash": ""
+  },
+  "tsconfig.electron.json": {
+    "mtime": 1796294464.947801,
+    "seen": 1796294736.8911276,
+    "ast_hash": "18f550044aaf45949597701b1fe05ad9",
+    "semantic_hash": ""
+  },
+  "assets/printing/OFL-NotoCJK.txt": {
+    "mtime": 1796294464.936485,
+    "seen": 1796294736.8911283,
+    "ast_hash": "55719faa0112708e946b820b24b14097",
+    "semantic_hash": ""
+  },
+  "assets/printing/OFL-NotoEmoji.txt": {
+    "mtime": 1796294464.936485,
+    "seen": 1796294736.8911293,
+    "ast_hash": "cdc5040ed1e8cf5d3516f5285fd7b636",
+    "semantic_hash": ""
+  },
+  "assets/printing/OFL-NotoSans.txt": {
+    "mtime": 1796294464.936485,
+    "seen": 1796294736.8911304,
+    "ast_hash": "fce5baa9b16328f04e2afc29f6e4e882",
+    "semantic_hash": ""
+  },
+  "assets/printing/README.md": {
+    "mtime": 1796294464.936485,
+    "seen": 1796294736.8911314,
+    "ast_hash": "28c9610dbc3be263a49f624ea92dd9d5",
+    "semantic_hash": ""
+  },
+  "docs/2026-10-29-packaged-startup-regression.md": {
+    "mtime": 1796294464.936485,
+    "seen": 1796294736.891132,
+    "ast_hash": "f219dc1c220d97c562cb633e9b559a95",
+    "semantic_hash": ""
+  },
+  "docs/2026-10-29-startup-print-backlog.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.891133,
+    "ast_hash": "3d14c2e5d720525df442e08737df04fc",
+    "semantic_hash": ""
+  },
+  "docs/2026-10-29-ticket-layout.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911345,
+    "ast_hash": "142c78a20e7cf36e311d93c2e0379091",
+    "semantic_hash": ""
+  },
+  "docs/RELEASE.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911355,
+    "ast_hash": "3b60b3ddc8c14f9043ddf3c36f9bfb62",
+    "semantic_hash": ""
+  },
+  "docs/desktop-update-audit-2026-11-09.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911362,
+    "ast_hash": "92131f5d10ee4d592c3bc1c95e9946c8",
+    "semantic_hash": ""
+  },
+  "docs/physical-rt-status.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911374,
+    "ast_hash": "166608d16695051c72ba2201ffccab22",
+    "semantic_hash": ""
+  },
+  "docs/release-1.5.51.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911383,
+    "ast_hash": "869873b69abae78aa9574aa7e10926f1",
+    "semantic_hash": ""
+  },
+  "docs/release-1.5.52.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911393,
+    "ast_hash": "f752946bf909c82d096612ddad8b661f",
+    "semantic_hash": ""
+  },
+  "docs/release-1.5.53.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911405,
+    "ast_hash": "3dffec89fdfef9e2dafcf8d2c7ce6408",
+    "semantic_hash": ""
+  },
+  "docs/release-1.5.54.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911417,
+    "ast_hash": "dd85f9a27613e720b62015797a3e8ac5",
+    "semantic_hash": ""
+  },
+  "docs/release-1.5.55.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911426,
+    "ast_hash": "4b579de6bac836bcc26db3384a9f0f21",
+    "semantic_hash": ""
+  },
+  "docs/restaurant-print-legibility.md": {
+    "mtime": 1796294464.9439178,
+    "seen": 1796294736.8911438,
+    "ast_hash": "2efe1c48108be6ed1dd8d63c74b15ef1",
+    "semantic_hash": ""
+  },
+  "assets/icon.png": {
+    "mtime": 1796294464.762524,
+    "seen": 1796294736.891145,
+    "ast_hash": "3127473f1caab5d36c56dc3c2cd2ddff",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796294464.94432,
+    "seen": 1796294736.8911457,
+    "ast_hash": "fc4a9bdf02f86ee72f26738539e1583b",
+    "semantic_hash": ""
+  }
+}
